@@ -44,6 +44,7 @@ a.card:hover{border-color:var(--accent)}
 .meta{font-size:14px;color:var(--muted)}
 .note{border-left:3px solid var(--accent2);padding:4px 16px;color:var(--muted);margin:24px 0}
 .comic img{width:100%;height:220px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:12px;border:1px solid var(--line)}
+.vid{position:relative;aspect-ratio:16/9;margin-bottom:12px;border-radius:8px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{text-align:center;color:var(--muted);font:14px system-ui,sans-serif;padding:30px 24px}
 </style>
 </head>
@@ -167,12 +168,21 @@ footer{text-align:center;color:var(--muted);font:14px system-ui,sans-serif;paddi
 <h1 class="ptitle">Screen Theory</h1>
 <p>Screen Theory explains academic theories through the movies, shows, and documentaries people already know, starting each episode with a scene and then unpacking the idea behind it. It is paired with The Health Data Lab, which explains health data science from my own research.</p>
 <p><a class="btn" href="https://www.youtube.com/@ebenezerlarnyo2641">Watch on YouTube</a></p>
-<div class="grid" style="margin-top:28px">
-<div class="card"><h3>Prisoner's Dilemma</h3><p>Illustrated with the ferry scene in The Dark Knight.</p></div>
-<div class="card"><h3>Nash Equilibrium</h3><p>A Beautiful Mind's bar scene, and why Squid Game is the more accurate example.</p></div>
-<div class="card"><h3>Tragedy of the Commons</h3><p>The Lorax and Interstellar, plus Elinor Ostrom's correction to the original thesis.</p></div>
-<div class="card"><h3>Prospect Theory</h3><p>Illustrated with the 2026 World Cup England vs Argentina semi-final and an episode of Billions.</p></div>
-</div>
+<div id="eps" class="grid" style="margin-top:28px"></div>
+<script>
+(function(){
+var eps=[["ZJBRSYA0QUY","Ep. 1: Prisoner's Dilemma","Explained through the ferry scene in The Dark Knight."],
+["7EQYPyNMFFM","Ep. 2: Nash Equilibrium","A Beautiful Mind got it wrong, Squid Game got it right."],
+["D9JqHfGeBRo","Ep. 3: Tragedy of the Commons","The Lorax and Interstellar, plus Elinor Ostrom's correction to the original thesis."],
+["RkzLUef3tgg","Ep. 4: Prospect Theory","The 2026 World Cup England vs Argentina semi-final and an episode of Billions."]];
+var host=/github\.io$|localhost$/.test(location.hostname),box=document.getElementById('eps');
+eps.forEach(function(e){
+var c=document.createElement(host?'div':'a');c.className='card';
+if(host){c.innerHTML='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+e[0]+'" title="'+e[1]+'" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><h3>'+e[1]+'</h3><p>'+e[2]+'</p>';}
+else{c.href='https://www.youtube.com/watch?v='+e[0];c.innerHTML='<h3>'+e[1]+'</h3><p>'+e[2]+'</p><p><b>Watch on YouTube →</b></p>';}
+box.appendChild(c);});
+})();
+</script>
 </div>
 
 <div class="page" id="mentorship" hidden>
