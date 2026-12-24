@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthData Lab | From Data to Evidence</title>
+<meta name="description" content="Learn secondary data analysis for healthcare research with Dr. Ebenezer Larnyo. Explore six health datasets, a hands-on Python workshop and a research methods series.">
+<meta name="theme-color" content="#082640">
+<link rel="canonical" href="https://ebenezer-larnyo.github.io/healthdata-lab/">
+<meta property="og:title" content="HealthData Lab | From Data to Evidence">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A free introductory workshop in secondary healthcare data analysis with Dr. Ebenezer Larnyo.">
+<meta property="og:url" content="https://ebenezer-larnyo.github.io/healthdata-lab/">
+<meta property="og:image" content="https://ebenezer-larnyo.github.io/healthdata-lab/workshop.webp">
+<link rel="icon" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preload" href="./fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./workshop.js"></script>
+<noscript><style>[data-signup],.switcher,.tools,.zone select,.zone svg,.hamb{display:none!important}.hero .btn.ghost{display:inline-flex}</style></noscript>
+</head>
+<body>
+<a href="#workshop" class="skip">Skip to workshop</a>
+<header>
+<div class="wrap nav"><a href="#workshop"><img class="logo" src="./logo.svg" alt="HealthData Lab home"></a>
+<nav id="primary" aria-label="Main" class=""><a href="#workshop" aria-current="location">Workshop</a><a href="#agenda">Agenda</a><a href="#library">Data library</a><a href="#instructor">Instructor</a><a href="#faq">FAQ</a></nav>
+<button class="btn topRegister" data-signup="">Registration</button>
+<button class="hamb" aria-expanded="false" aria-controls="primary" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></header>
+<main>
+<section class="hero" id="workshop"><img class="heroPhoto" src="./workshop.webp" alt="" fetchpriority="high">
+<div class="wrap heroInner">
+<div class="intro">
+<div class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio" aria-hidden="true"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path><path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path><path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path><path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path><circle cx="12" cy="12" r="2"></circle></svg>Free online workshop</div>
+<h1>From Data <br>to <em>Evidence</em></h1>
+<p>Learn how to find, analyze, and interpret secondary data for healthcare research using Python.</p><a class="byline" href="#instructor"><img src="./ebenezer.webp" alt=""><span><b>Dr. Ebenezer Larnyo</b><small>Healthcare Data Scientist</small></span></a>
+<div class="actions">
+<button class="btn" data-signup="">Registration info</button><a class="btn ghost" href="#agenda"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list" aria-hidden="true"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg>View agenda</a></div></div></div></section>
+<div class="timing">
+<div class="wrap facts">
+<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>
+<div><span>Proposed date</span><b>Sat, Jan 30, 2027</b></div></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock3 lucide-clock-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></svg>
+<div><label class="zone">Pacific time<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><select aria-label="Choose time zone"><option value="America/Los_Angeles" selected>Pacific time</option><option value="America/New_York">New York</option><option value="Africa/Accra">Accra</option><option value="Europe/London">London</option><option value="Africa/Lagos">Lagos</option><option value="Europe/Berlin">Berlin</option><option value="Africa/Nairobi">Nairobi</option><option value="Asia/Kolkata">India</option><option value="Asia/Shanghai">Beijing</option><option value="Australia/Sydney">Sydney</option></select></label><b aria-live="polite">8:00 AM – 10:00 AM</b></div></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>
+<div><span>Format</span><b>Live online</b></div></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
+<div><span>Experience level</span><b>Beginner-friendly</b></div></div></div></div>
+<section class="wrap section outcomes">
+<h2>What you’ll learn</h2>
+<div class="skills">
+<div>
+<div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></div>
+<h3>Find health data</h3>
+<p>Choose a public dataset that answers your research question.</p></div>
+<div>
+<div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-search" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><circle cx="11.5" cy="14.5" r="2.5"></circle><path d="M13.3 16.3 15 18"></path></svg></div>
+<h3>Read a codebook</h3>
+<p>Identify variables, response codes and missing values in a survey.</p></div>
+<div>
+<div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
+<h3>Analyze with Python</h3>
+<p>Clean responses and compare groups in a Google Colab notebook.</p></div>
+<div>
+<div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-combined" aria-hidden="true"><path d="M12 16v5"></path><path d="M16 14.639V21"></path><path d="M20 10.656V21"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18.463V21"></path><path d="M8 14.656V21"></path></svg></div>
+<h3>Explain your findings</h3>
+<p>Create a chart and describe the limits of what it shows.</p></div></div></section>
+<section class="tinted" id="agenda">
+<div class="wrap section split">
+<div>
+<div data-section="january">
+<div class="eyebrow">Training program</div>
+<h2>Workshop agenda</h2>
+<p>Getting started with secondary data in healthcare research. Follow one question from a national survey to a chart you can explain.</p>
+<p class="case">How does patient portal use vary across income groups?</p>
+<p>We’ll use the Health Information National Trends Survey (HINTS) to explore this question.</p>
+<button class="btn" data-signup="">Registration info</button></div>
+<div data-section="series" hidden="">
+<div class="eyebrow">Training program</div>
+<h2>Workshop series</h2>
+<p>Our proposed 2027 series starts with secondary data and builds toward advanced research methods. Later sessions are in planning.</p></div></div>
+<div class="agendaList">
+<div class="switcher">
+<button aria-pressed="true" data-view="january">January workshop</button>
+<button aria-pressed="false" data-view="series">Full series</button></div>
+<div data-section="january">
+<p class="zoneNote">January 30, 2027 · Proposed schedule in Pacific time</p>
+<details>
+<summary><span>8:00 AM</span>Welcome and setup</summary>
+<p>5 min · Meet your instructor, open the notebook and preview the question we’ll explore together.</p></details>
+<details>
+<summary><span>8:05 AM</span>Types of healthcare data</summary>
+<p>15 min · Compare surveys, medical records and insurance claims. Decide which sources could tell you who uses a patient portal.</p></details>
+<details>
+<summary><span>8:20 AM</span>Find a dataset</summary>
+<p>15 min · Explore the Health Information National Trends Survey (HINTS), locate a public-use file and review its access terms.</p></details>
+<details>
+<summary><span>8:35 AM</span>Define the research question</summary>
+<p>15 min · Choose a population, an outcome and a comparison group. Find the survey questions that measure each one.</p></details>
+<details>
+<summary><span>8:50 AM</span>Prepare the data</summary>
+<p>20 min · Use Python in Google Colab to inspect values, recode responses and tell a skipped question from an unanswered one.</p></details>
+<details>
+<summary><span>9:10 AM</span>Run a first analysis</summary>
+<p>25 min · Build a frequency table and chart. Compare groups and see why estimates for the wider population require survey weights.</p></details>
+<details>
+<summary><span>9:35 AM</span>Interpret the findings</summary>
+<p>15 min · Explain a result in plain language and identify what a cross-sectional survey can tell us about an association.</p></details>
+<details>
+<summary><span>9:50 AM</span>Reporting and research ethics</summary>
+<p>5 min · Document the survey cycle, analysis choices and limitations. Discuss responsible use of public data.</p></details>
+<details>
+<summary><span>9:55 AM</span>Questions and next steps</summary>
+<p>5 min · Bring your own research question and identify the next step for your project.</p></details></div>
+<div data-section="series" hidden="">
+<p class="zoneNote">Proposed topics · January to June 2027</p>
+<details>
+<summary><span>January</span>Secondary healthcare data</summary>
+<p>Find a survey and turn a research question into an analysis.</p></details>
+<details>
+<summary><span>February</span>Cleaning and managing health data</summary>
+<p>Build a reproducible workflow for missing values and recoding.</p></details>
+<details>
+<summary><span>March</span>Statistical modeling</summary>
+<p>Interpret regression estimates and survey weights.</p></details>
+<details>
+<summary><span>April</span>Machine learning in healthcare</summary>
+<p>Compare predictive models and evaluate their errors.</p></details>
+<details>
+<summary><span>May</span>Structural equation modeling</summary>
+<p>Explore latent constructs, mediation and moderation.</p></details>
+<details>
+<summary><span>June</span>AI and social media research</summary>
+<p>Explore text analysis and ethical issues in online health research.</p></details></div></div></div></section>
+<section id="library" class="section wrap">
+<div class="eyebrow">Research resources</div>
+<div class="libTitle">
+<h2>Data library</h2>
+<div class="tools"><label class="finder"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" placeholder="Search datasets" aria-label="Search datasets" value=""></label><span class="select"><select aria-label="Filter by topic"><option selected>All topics</option><option>Digital health</option><option>Population health</option><option>Aging</option><option>Health economics</option></select><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></div></div>
+<div class="catalog" aria-live="polite">
+<article data-topic="Digital health">
+<div>
+<h3><a href="https://hints.cancer.gov/data/download-data.aspx" target="_blank" rel="noreferrer">HINTS</a></h3><b>Health Information National Trends Survey</b></div>
+<p>Health information, technology access and use of patient portals.</p><small>Review public-use terms before downloading.</small></article>
+<article data-topic="Population health">
+<div>
+<h3><a href="https://wwwn.cdc.gov/nchs/nhanes/Default.aspx" target="_blank" rel="noreferrer">NHANES</a></h3><b>National Health and Nutrition Examination Survey</b></div>
+<p>Nutrition, examination findings, lab results and health conditions.</p><small>Select a survey cycle and component.</small></article>
+<article data-topic="Population health">
+<div>
+<h3><a href="https://www.cdc.gov/brfss/annual_data/annual_data.htm" target="_blank" rel="noreferrer">BRFSS</a></h3><b>Behavioral Risk Factor Surveillance System</b></div>
+<p>State-level comparisons of health behaviors and chronic conditions.</p><small>Annual data files and documentation.</small></article>
+<article data-topic="Aging">
+<div>
+<h3><a href="https://www.norc.org/research/projects/national-social-life-health-and-aging-project.html" target="_blank" rel="noreferrer">NSHAP</a></h3><b>National Social Life, Health, and Aging Project</b></div>
+<p>Social networks, relationships and health as people age in the US.</p><small>Review file-specific access requirements.</small></article>
+<article data-topic="Aging">
+<div>
+<h3><a href="https://www.who.int/data/data-collection-tools/study-on-global-ageing-and-adult-health" target="_blank" rel="noreferrer">WHO SAGE</a></h3><b>Study on global AGEing and adult health</b></div>
+<p>Compare health and aging across countries, including Ghana and China.</p><small>Check country and wave availability.</small></article>
+<article data-topic="Health economics">
+<div>
+<h3><a href="https://meps.ahrq.gov/mepsweb/data_stats/download_data_files.jsp" target="_blank" rel="noreferrer">MEPS</a></h3><b>Medical Expenditure Panel Survey</b></div>
+<p>Healthcare spending, insurance coverage and use of services.</p><small>Choose a public-use file and its codebook.</small></article>
+<p hidden id="empty">No datasets match. 
+<button type="button" class="textButton">Clear filters</button></p></div>
+<div class="resourceLinks"><strong>Workshop resources</strong><a href="https://hints.cancer.gov/view-questions/default.aspx" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Browse HINTS questions</a><a href="https://colab.research.google.com/" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-notebook-pen" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg>Open Google Colab</a><a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1547189/full" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Read the study</a></div></section>
+<section class="tinted" id="instructor">
+<div class="wrap section biography"><img class="portrait" src="./ebenezer.webp" alt="Dr. Ebenezer Larnyo" loading="lazy">
+<div>
+<div class="eyebrow">Meet your instructor</div>
+<h2>Dr. Ebenezer Larnyo</h2>
+<p>Dr. Larnyo is a healthcare data scientist who studies how access to technology, social connections and living conditions shape people’s health. His teaching and research span Ghana, China and the United States.</p>
+<p>In a published study, he and his colleagues used HINTS responses from 815 African American adults to examine digital health access and health disparities. This workshop introduces the same survey through a beginner-friendly exercise.</p>
+<div class="actions"><a href="https://ebenezer-larnyo.github.io/" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-earth" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></svg>Professional profile</a><a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1547189/full" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>HINTS publication</a></div></div></div></section>
+<section id="faq" class="wrap section split">
+<div>
+<div class="eyebrow">Before you join</div>
+<h2>Common questions</h2><a class="email" href="mailto:ebenezerlarnyo@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>Contact the organizer</a></div>
+<div>
+<details>
+<summary>Who can take part?</summary>
+<p>Students, researchers, healthcare professionals and independent learners are welcome worldwide. You can follow the workshop without prior programming experience or an institutional affiliation.</p></details>
+<details>
+<summary>How much does it cost?</summary>
+<p>The introductory workshop is free. Registration does not require payment or a credit card.</p></details>
+<details>
+<summary>What should I prepare?</summary>
+<p>Bring a laptop, a current web browser and a reliable connection. For hands-on practice, sign in to Google Colab with a Google account. You can also follow the demonstration without running code.</p></details>
+<details>
+<summary>How will I join the session?</summary>
+<p>The proposed date is January 30, 2027. Once registration opens, use the registration link on this page. The organizer will send joining details to registered participants by email.</p></details>
+<details>
+<summary>Will there be a certificate?</summary>
+<p>We plan to offer a certificate of participation. It does not confer academic credit or professional certification.</p></details>
+<details>
+<summary>How can I change or cancel my registration?</summary>
+<p>Email the organizer from the address you used to register. You can also request deletion of your registration or unsubscribe from future announcements.</p></details>
+<details id="privacy">
+<summary>How will you use my information?</summary>
+<p>This page does not collect registration details. When registration opens, the linked Google Form will request contact information and learning preferences to help the organizer run the workshop. Future announcements are optional. Please leave out personal health information. You may <a href="mailto:ebenezerlarnyo@gmail.com">request changes or deletion</a> at any time.</p></details></div></section>
+<div class="closing">
+<div class="wrap">
+<div>
+<h2>From Data to Evidence</h2>
+<p id="announcement">Registration has not opened yet. The date is tentative.</p></div>
+<div class="actions">
+<button class="btn" data-signup="">Registration info</button><a href="./HealthDataLab.ics" class="calendar" download=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-plus" aria-hidden="true"><path d="M16 18h6"></path><path d="M16 2v3"></path><path d="M19 15v6"></path><path d="M21 11.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h8.3"></path><path d="M3 9h18"></path><path d="M8 2v3"></path></svg>Save tentative date</a></div></div></div></main>
+<footer>
+<div class="wrap">
+<div><img class="logo" src="./logo-light.svg" alt="HealthData Lab">
+<p>From data to evidence. From evidence to impact.</p></div>
+<div>
+<p>An independent research training initiative led by Dr. Ebenezer Larnyo.</p>
+<div class="footLinks"><a href="#privacy">Privacy</a><a href="mailto:ebenezerlarnyo@gmail.com">Contact</a></div></div></div></footer>
+<dialog id="registration" aria-labelledby="reg-title">
+<div class="sheet">
+<form method="dialog"><button class="close" aria-label="Close registration information">×</button></form>
+<div class="eyebrow">Free online workshop</div>
+<h2 id="reg-title">Registration information</h2>
+<p class="formdate"><strong>From Data to Evidence</strong><br>Proposed for January 30, 2027 · 8–10 AM Pacific</p>
+<p id="reg-state">Registration has not opened yet. The signup link will appear here when the date is confirmed. Saving the date adds a tentative event to your calendar and does not reserve a place.</p>
+<div class="actions"><a class="btn" id="next-step" href="./HealthDataLab.ics" download>Save tentative date</a>
+<a class="textButton" href="mailto:ebenezerlarnyo@gmail.com?subject=HealthData%20Lab%20workshop">Contact the organizer</a></div>
+</div>
+</dialog>
+</body>
+</html>
