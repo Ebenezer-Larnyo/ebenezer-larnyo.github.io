@@ -115,3 +115,26 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){.sheet .actions{gap:14px}.intro .btn:first-child{min-width:0}.intro .btn{padding-inline:14px}}
 @media(max-width:400px){.intro .btn{padding-inline:10px}.intro .actions{gap:8px}}
 @media(max-width:360px){.intro .btn{font-size:.875rem}.intro .btn svg{display:none}}
+
+/* Workshop registration */
+#registration {max-height:92vh;max-height:92dvh}
+.sheet .close{display:grid;place-items:center}
+.sheet .close:hover{background:var(--mist);color:var(--teal)}
+.sheet .eyebrow{padding-right:34px}
+.sheet .formdate,.privacyNote,.optional small{color:var(--body)}
+.sheet .formdate b{color:var(--ink)}
+.fields label,.fields .span,.fields .select,.fields input,.fields select,.fields textarea{min-width:0}
+.fields select{text-overflow:ellipsis}
+.optional .fields{align-items:end}
+.sheet :is(input,textarea,select):focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+#signup .full{min-height:50px}
+@media(max-width:700px){
+  #registration{max-height:94vh;max-height:94dvh}
+  .sheet{padding:26px 20px 22px}
+  .sheet .close{top:12px;right:12px}
+  .sheet .eyebrow{font-size:.74rem}
+  .sheet h2{padding-right:8px}
+  .fields{gap:12px}
+  .fields label{gap:4px}
+}
+@media(max-width:370px){.sheet{padding-inline:15px}.sheet .eyebrow{font-size:.67rem}.sheet h2{font-size:1.38rem}}

@@ -1,8 +1,4 @@
-// Use only the public Google Forms responder link after the date is confirmed.
-// Do not add a response sheet, editor link, account token or participant list here.
 const workshop = {
-  registrationOpen: false,
-  formURL: '',
   start: '2027-01-30T16:00:00Z',
   end: '2027-01-30T18:00:00Z'
 };
@@ -84,31 +80,54 @@ const workshop = {
   filter();
 
   const modal = el('#registration');
-  const ready = workshop.registrationOpen && /^https:\/\/(forms\.gle\/[\w-]+|docs\.google\.com\/forms\/d\/(e\/)?[\w-]+\/viewform)(\?.*)?$/.test(workshop.formURL);
-  const ended = Date.now() >= Date.parse(workshop.end);
-  if (ended) {
-    el('#announcement').textContent = el('#reg-state').textContent = 'Registration for this workshop has ended.';
-    el('#next-step').hidden = el('.calendar').hidden = true;
-  } else if (ready) {
-    el('#reg-state').textContent = 'Complete the Google Form to register. Only the organizer can view the response list. Please omit any private health information.';
-    el('#announcement').textContent = 'Registration is open for this free online workshop.';
-    const link = el('#next-step');
-    link.href = workshop.formURL; link.removeAttribute('download');
-    link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.textContent = 'Open registration form';
-    all('[data-signup]').forEach(b=>b.textContent=b.classList.contains('topRegister')?'Register now':'Register for free');
+
+  const signup = el('#signup');
+  const submit = el('#signup [type=submit]');
+  function register() {
+    setMenu(false);
+    if (modal.open) return;
+    modal.showModal();
+    modal.scrollTop = 0;
   }
-  function register() { if (!modal.open) modal.showModal(); }
-  all('[data-signup]').forEach(b=>b.onclick=register);
-  modal.addEventListener('click', e=> {if(e.target===modal)modal.close()});
-  el('a[href="#privacy"]').onclick=()=>el('#privacy').open=true;
-  function openHash(){
-    if (location.hash==='#privacy') el('#privacy').open=true;
-    if (location.hash==='#register'){
-      register();
-      history.replaceState(null,'',location.pathname+location.search);
-    }
+  all('[data-signup]').forEach(button => button.addEventListener('click', register));
+  el('#registration .close').onclick = () => modal.close();
+  modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+  modal.addEventListener('close', () => {
+    if (location.hash === '#register') history.replaceState(null, '', location.pathname + location.search);
+  });
+  // Keep Other answers paired with the same public Google Forms question.
+  const updateChoices = () => {
+    all('#signup select').forEach(select => {
+      const other = signup.elements.namedItem(select.name + '.other_option_response');
+      if (!other) return;
+      const active = select.value === '__other_option__';
+      other.disabled = other.closest('label').hidden = !active;
+      other.required = active;
+    });
+  };
+  signup.addEventListener('change', updateChoices);
+  signup.addEventListener('invalid', event => {
+    const section = event.target.closest('details');
+    if (section) section.open = true;
+  }, true);
+  updateChoices();
+  // Native POST keeps details out of URLs. Let Google return the actual
+  // acceptance or validation result, including when responses are paused.
+  signup.addEventListener('submit', event => {
+    if (submit.disabled) { event.preventDefault(); return; }
+    submit.disabled = true;
+    submit.textContent = 'Submitting…';
+  });
+  window.addEventListener('pageshow', () => {
+    updateChoices();
+    submit.disabled = false;
+    submit.textContent = 'Submit registration';
+  });
+  function openHash() {
+    if (location.hash === '#privacy') el('#privacy').open = true;
+    if (location.hash === '#register') register();
   }
+  el('a[href="#privacy"]').onclick = () => el('#privacy').open = true;
   openHash();
-  window.addEventListener('hashchange',openHash);
+  window.addEventListener('hashchange', openHash);
 })();
