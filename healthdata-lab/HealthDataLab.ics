@@ -4,14 +4,17 @@ PRODID:-//HealthData Lab//Training//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20270130-1600-healthdatalab@ebenezer-larnyo.github.io
-DTSTAMP:20261224T080000Z
+DTSTAMP:20261226T132520Z
+SEQUENCE:1
 DTSTART:20270130T160000Z
 DTEND:20270130T180000Z
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-SUMMARY:HealthData Lab - From Data to Evidence (tentative)
+SUMMARY:HealthData Lab - From Data to Evidence
 LOCATION:Online
-DESCRIPTION:Proposed workshop with Dr. Ebenezer Larnyo. Joining details
-  to follow after the date is confirmed.
+DESCRIPTION:Free live workshop with Dr. Ebenezer Larnyo. Register for
+  joining details by email at\n
+ https://ebenezer-larnyo.github.io/healthdata-lab/#register
+URL:https://ebenezer-larnyo.github.io/healthdata-lab/#register
 END:VEVENT
 END:VCALENDAR
